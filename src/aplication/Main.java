@@ -38,8 +38,15 @@ public class Main {
 
             Date now = new Date();
 
-            if(checkIn.before(now || checkOut.before(now))){
-            System.out.println("Reservation " + reservation);
+            if(checkIn.before(now || checkOut.before(now))) {
+                System.out.println("Reservation " + reservation);
+            } else {
+                System.out.print("Check-in date (dd/MM/yyyy):");
+                checkIn = sdf.parse(sc.next());
+                System.out.print("Check-out date (dd/MM/yyyy):");
+                checkOut = sdf.parse(sc.next());
+                reservation.updateDates(checkIn, checkOut);
+            }
         }
 
         sc.close();
